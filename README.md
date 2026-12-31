@@ -25,9 +25,9 @@ $ aipocket
   outside the verified total: siliconflow (inferred field), groq
     (user-maintained)
 
-  11 providers have no credential configured: cerebras, deepinfra, entrim,
-    gemini, mistral, nebius, neuralwatt, novita, replicate, together, xai
-    (--all)
+  13 providers have no credential configured: cerebras, cheaperinference,
+    deepinfra, entrim, gemini, mistral, nebius, neuralwatt, novita, replicate,
+    straitly, together, xai (--all)
 ```
 
 The figures are illustrative; the layout is not — it is printed by the same
@@ -63,16 +63,16 @@ should be: each becomes a visible error, never a green `0.00`.
 
 ## Providers
 
-Twenty, and the honest summary of the state of LLM billing APIs is the
-`confidence` column: **five** providers publish a balance endpoint you can trust,
-two answer one whose response shape had to be inferred, and thirteen publish
-nothing at all — for those AIPocket checks the key and reports whatever figure you
+Of the 21 providers, **six** document both the balance endpoint and the field
+that holds the amount. Two return balances in undocumented fields. For the
+remaining thirteen, AIPocket checks the key and reports whatever figure you
 choose to keep.
 
 | provider | id | confidence | reports |
 |---|---|---|---|
 | Anthropic | `anthropic` | no-api | key check only |
 | Cerebras | `cerebras` | no-api | key check only |
+| Cheaper Inference | `cheaperinference` | official | available USD after reservations |
 | DeepInfra | `deepinfra` | no-api | key check only |
 | DeepSeek | `deepseek` | official | balance |
 | Entrim.ai | `entrim` | no-api | key check only |
@@ -126,6 +126,11 @@ aipocket config add             # pick a provider, say where its key comes from
 With no configuration at all, AIPocket reads each provider's conventional
 environment variable (`OPENROUTER_API_KEY`, `DEEPSEEK_API_KEY`, …). That is
 enough for CI and for a first try.
+
+For Cheaper Inference, set `CHEAPER_INFERENCE_API_KEY` to a reporting key
+with the `account:read` scope and run `aipocket cheaperinference`. The
+[available balance](https://www.cheaperinference.com/docs#usage-and-billing)
+excludes funds reserved for pending requests.
 
 ## Configuration
 
