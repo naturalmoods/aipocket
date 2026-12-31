@@ -1,0 +1,18 @@
+id: cheaperinference
+name: Cheaper Inference
+status: official
+console: https://www.cheaperinference.com/dashboard/billing
+docs: https://www.cheaperinference.com/docs#usage-and-billing
+notes: >-
+  Use a reporting key with the account:read scope. The available amount
+  excludes money reserved for requests that have yet to settle.
+
+auth:
+  type: bearer
+  env: CHEAPER_INFERENCE_API_KEY
+
+balance:
+  url: https://api.cheaperinference.com/v1/account/balance
+  amounts:
+    - path: $.available_usd
+      currency: USD

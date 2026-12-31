@@ -106,6 +106,12 @@ func TestBalancePathsResolveTheProvidersOwnResponseShape(t *testing.T) {
 		want     float64
 		currency string
 	}{
+		"cheaperinference": {
+			// The wallet includes funds already reserved for unsettled requests.
+			body: `{"object":"account.balance","currency":"USD",
+			        "balance_usd":124.50,"available_usd":118.02,"reserved_usd":6.48}`,
+			want: 118.02, currency: "USD",
+		},
 		"moonshot": {
 			body: `{"code":0,"data":{"available_balance":49.58894,
 			        "voucher_balance":46.58893,"cash_balance":3.00001},
@@ -230,7 +236,7 @@ func TestKnownProvidersPresent(t *testing.T) {
 		"openrouter", "deepseek", "groq", "neuralwatt", "entrim",
 		"openai", "anthropic", "gemini", "mistral", "xai", "together", "cerebras",
 		"moonshot", "siliconflow", "replicate", "deepinfra", "nebius", "fal", "novita",
-		"straitly",
+		"straitly", "cheaperinference",
 	} {
 		if _, ok := reg.Get(id); !ok {
 			t.Errorf("provider %q missing from registry", id)
